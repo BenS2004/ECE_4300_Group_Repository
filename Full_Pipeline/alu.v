@@ -44,7 +44,7 @@ wire sign_mismatch; // 1 bit
 //assign sign_mismatch = 1'b0; // Set this up so that the ALUslt conditions match
 assign sign_mismatch = a[31]^b[31]; //XOR operation; only returns 1 if bits are different 
 initial
-result <= 0;
+result <= x;
 always@(*) begin
     case(control)
         ALUadd: result = a + b;
