@@ -22,15 +22,16 @@
 
 module pc #(parameter WIDTH = 32)(
     input wire [WIDTH-1:0] pc_in,
-    input wire clk, rst,
+    input wire clk, rst, enable,
     output reg [WIDTH-1:0] pc_out
 );
 
     always @(posedge clk or posedge rst) begin
         if (rst)
             pc_out <= 32'b0;
-        else
+        else if(enable != 0) begin
             pc_out <= pc_in;
+        end
     end
 
 endmodule

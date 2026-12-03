@@ -20,7 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 module instrMem #(parameter WIDTH = 32, parameter DEPTH = 256)(
-    input wire clk, rst,
+    input wire rst,
     input wire [WIDTH-1:0] addr,
     output reg [WIDTH-1:0] data
 );

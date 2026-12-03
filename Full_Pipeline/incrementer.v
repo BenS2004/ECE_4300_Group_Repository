@@ -20,7 +20,7 @@
 //////////////////////////////////////////////////////////////////////////////////
 
 module incrementer #(parameter WIDTH = 32)(
-    input wire clk, rst,
+    input wire rst,
     input wire [WIDTH-1:0] pc_in,
     output wire [WIDTH-1:0] pc_out
 );
