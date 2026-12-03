@@ -1,0 +1,123 @@
+#! /opt/homebrew/Cellar/icarus-verilog/13.0/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/system.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/v2005_math.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/va_math.vpi";
+S_0x150709130 .scope module, "subtractor_tb" "subtractor_tb" 2 3;
+ .timescale -9 -12;
+L_0x15071d460 .functor NOT 6, L_0x15071d380, C4<000000>, C4<000000>, C4<000000>;
+L_0x1580500e8 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0x15071c260_0 .net/2u *"_ivl_0", 0 0, L_0x1580500e8;  1 drivers
+v0x15071c2f0_0 .net *"_ivl_10", 5 0, L_0x15071d510;  1 drivers
+L_0x158050178 .functor BUFT 1, C4<000010>, C4<0>, C4<0>, C4<0>;
+v0x15071c380_0 .net/2u *"_ivl_12", 5 0, L_0x158050178;  1 drivers
+v0x15071c430_0 .net *"_ivl_2", 5 0, L_0x15071d260;  1 drivers
+L_0x158050130 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0x15071c4e0_0 .net/2u *"_ivl_4", 0 0, L_0x158050130;  1 drivers
+v0x15071c5d0_0 .net *"_ivl_6", 5 0, L_0x15071d380;  1 drivers
+v0x15071c680_0 .net *"_ivl_8", 5 0, L_0x15071d460;  1 drivers
+v0x15071c730_0 .net "check", 5 0, L_0x15071d650;  1 drivers
+v0x15071c7e0_0 .var/i "failed_tests", 31 0;
+v0x15071c8f0_0 .var/i "i", 31 0;
+v0x15071c9a0_0 .var "input_a", 4 0;
+v0x15071ca60_0 .var "input_b", 4 0;
+v0x15071caf0_0 .var/i "j", 31 0;
+v0x15071cb80_0 .net "result", 5 0, L_0x15071d0e0;  1 drivers
+L_0x15071d260 .concat [ 5 1 0 0], v0x15071ca60_0, L_0x1580500e8;
+L_0x15071d380 .concat [ 5 1 0 0], v0x15071c9a0_0, L_0x158050130;
+L_0x15071d510 .arith/sum 6, L_0x15071d260, L_0x15071d460;
+L_0x15071d650 .arith/sum 6, L_0x15071d510, L_0x158050178;
+S_0x1507074e0 .scope module, "sub" "subtractor" 2 10, 3 2 0, S_0x150709130;
+ .timescale 0 0;
+    .port_info 0 /INPUT 5 "src";
+    .port_info 1 /INPUT 5 "prev_dst";
+    .port_info 2 /OUTPUT 6 "sub_result";
+P_0x150705300 .param/l "WIDTH" 0 3 2, +C4<00000000000000000000000000000101>;
+L_0x15071cef0 .functor NOT 6, L_0x15071cdb0, C4<000000>, C4<000000>, C4<000000>;
+L_0x158050010 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0x150705470_0 .net/2u *"_ivl_0", 0 0, L_0x158050010;  1 drivers
+v0x15071bbb0_0 .net *"_ivl_10", 5 0, L_0x15071cfa0;  1 drivers
+L_0x1580500a0 .functor BUFT 1, C4<000010>, C4<0>, C4<0>, C4<0>;
+v0x15071bc50_0 .net/2u *"_ivl_12", 5 0, L_0x1580500a0;  1 drivers
+v0x15071bce0_0 .net *"_ivl_2", 5 0, L_0x15071cc50;  1 drivers
+L_0x158050058 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0x15071bd70_0 .net/2u *"_ivl_4", 0 0, L_0x158050058;  1 drivers
+v0x15071be40_0 .net *"_ivl_6", 5 0, L_0x15071cdb0;  1 drivers
+v0x15071bef0_0 .net *"_ivl_8", 5 0, L_0x15071cef0;  1 drivers
+v0x15071bfa0_0 .net "prev_dst", 4 0, v0x15071ca60_0;  1 drivers
+v0x15071c050_0 .net "src", 4 0, v0x15071c9a0_0;  1 drivers
+v0x15071c160_0 .net "sub_result", 5 0, L_0x15071d0e0;  alias, 1 drivers
+L_0x15071cc50 .concat [ 5 1 0 0], v0x15071ca60_0, L_0x158050010;
+L_0x15071cdb0 .concat [ 5 1 0 0], v0x15071c9a0_0, L_0x158050058;
+L_0x15071cfa0 .arith/sum 6, L_0x15071cc50, L_0x15071cef0;
+L_0x15071d0e0 .arith/sum 6, L_0x15071cfa0, L_0x1580500a0;
+    .scope S_0x150709130;
+T_0 ;
+    %vpi_call 2 16 "$dumpfile", "SubtractorTestBenchWaveForm" {0 0 0};
+    %vpi_call 2 17 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x150709130 {0 0 0};
+    %pushi/vec4 0, 0, 5;
+    %store/vec4 v0x15071c9a0_0, 0, 5;
+    %pushi/vec4 0, 0, 5;
+    %store/vec4 v0x15071ca60_0, 0, 5;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x15071c8f0_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x15071caf0_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x15071c7e0_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x15071c8f0_0, 0, 32;
+T_0.0 ; Top of for-loop
+    %load/vec4 v0x15071c8f0_0;
+    %cmpi/s 32, 0, 32;
+	  %jmp/0xz T_0.1, 5;
+    %load/vec4 v0x15071c8f0_0;
+    %pad/s 5;
+    %store/vec4 v0x15071c9a0_0, 0, 5;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x15071caf0_0, 0, 32;
+T_0.3 ; Top of for-loop
+    %load/vec4 v0x15071caf0_0;
+    %cmpi/s 32, 0, 32;
+	  %jmp/0xz T_0.4, 5;
+    %load/vec4 v0x15071caf0_0;
+    %pad/s 5;
+    %store/vec4 v0x15071ca60_0, 0, 5;
+    %vpi_call 2 27 "$display", "i: %d, j: %d", v0x15071c8f0_0, v0x15071caf0_0 {0 0 0};
+    %vpi_call 2 28 "$display", "a = %b, b = %b, result = %b, check = %b", v0x15071c9a0_0, v0x15071ca60_0, v0x15071cb80_0, v0x15071c730_0 {0 0 0};
+    %vpi_call 2 29 "$display", "a = %d, b = %d, result = %d, check = %d", v0x15071c9a0_0, v0x15071ca60_0, v0x15071cb80_0, v0x15071c730_0 {0 0 0};
+    %load/vec4 v0x15071c730_0;
+    %load/vec4 v0x15071cb80_0;
+    %cmp/ne;
+    %jmp/0xz  T_0.6, 6;
+    %load/vec4 v0x15071c7e0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x15071c7e0_0, 0, 32;
+T_0.6 ;
+    %delay 10000, 0;
+T_0.5 ; for-loop step statement
+    %load/vec4 v0x15071caf0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x15071caf0_0, 0, 32;
+    %jmp T_0.3;
+T_0.4 ; for-loop exit label
+T_0.2 ; for-loop step statement
+    %load/vec4 v0x15071c8f0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x15071c8f0_0, 0, 32;
+    %jmp T_0.0;
+T_0.1 ; for-loop exit label
+    %vpi_call 2 36 "$display", "Tests Failed: %d", v0x15071c7e0_0 {0 0 0};
+    %vpi_call 2 37 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "subtractor_tb.v";
+    "subtractor.v";

@@ -21,7 +21,7 @@
 
 
 module idExLatch (
-    input wire clk,
+    input wire clk, enable,
     input wire rst,
 
     input wire [1:0] ctl_wb,
@@ -62,7 +62,7 @@ module idExLatch (
             instr_bits_20_16_out   <= 5'b0;
             instr_bits_15_11_out   <= 5'b0;
         end
-        else begin
+        else if(enable != 0) begin
             wb_out                 <= ctl_wb;
             mem_out                <= ctl_mem;
             ctl_out                <= ctl_ex;

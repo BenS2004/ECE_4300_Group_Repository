@@ -1,21 +1,17 @@
 module instrMem_tb #(parameter WIDTH = 32, parameter DEPTH = 12)();
     
-    reg clk, rst;
+    reg rst;
     reg [WIDTH - 1:0] addr;
     wire[WIDTH - 1:0] data;
 
 
-    instrMem Mem0(.clk(clk), .rst(rst),
-        .addr(addr), .data(data));
-    
-    initial forever #5 clk = ~clk;
+    instrMem Mem0(.rst(rst), .addr(addr), .data(data));
 
     integer i;
 
     initial begin
         $dumpfile("InstrMemTestBenchWaveForm");
         $dumpvars(0, instrMem_tb);
-        clk = 0;
         rst = 1;
         addr = 0;
         #10;

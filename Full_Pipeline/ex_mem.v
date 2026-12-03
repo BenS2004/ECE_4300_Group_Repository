@@ -25,7 +25,7 @@
 This is the latch that receives signals form all the modules of the execute stage. Its outputs go to MEM/WB and FETCH.
 */
 module ex_mem(
-input wire aluzero, clk,    
+input wire aluzero, clk, enable,    
 input wire [1:0] ctlwb_out, 
 input wire [2:0] ctlm_out,
 input wire [4:0] muxout,
@@ -49,15 +49,17 @@ end
 //always@* begin
 always @(posedge clk) begin
 //#1 //Update Delay
-wb_ctlout <= ctlwb_out;
-branch <= ctlm_out[2];    
-memread <= ctlm_out[1];       
-memwrite <= ctlm_out[0];     
-                                              
-add_result <= adder_out;   
-zero <= aluzero;
-alu_result <= aluout;
-rdata2out <= readdat2;
-five_bit_muxout <= muxout;
+    if(enable != 0)begin
+        wb_ctlout <= ctlwb_out;
+        branch <= ctlm_out[2];    
+        memread <= ctlm_out[1];       
+        memwrite <= ctlm_out[0];     
+                                                    
+        add_result <= adder_out;   
+        zero <= aluzero;
+        alu_result <= aluout;
+        rdata2out <= readdat2;
+        five_bit_muxout <= muxout;
+    end
 end
 endmodule // ex_mem
