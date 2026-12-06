@@ -29,7 +29,7 @@ then read_data is unaltered, and instead, the value in the current address is ch
 
 
 module data_memory (
-    input wire clk,
+    input wire clk, enable,
     input wire [31:0] addr,
     input wire [31:0] write_data,
     input wire memread, memwrite,
@@ -48,15 +48,15 @@ module data_memory (
 
     // Asynchronous read
     always @(*) begin
-        if (memread)
+        if (memread && enable != 0)
             read_data = DMEM[addr[7:0]];
-        else
+        else if(enable != 0)
             read_data = 32'b0;
     end
 
     // Synchronous write
     always @(posedge clk) begin
-        if (memwrite)
+        if (memwrite && enable != 0)
             DMEM[addr[7:0]] <= write_data;
     end
 

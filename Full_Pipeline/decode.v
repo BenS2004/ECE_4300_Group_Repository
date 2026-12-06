@@ -33,14 +33,14 @@
 `include "signExtend.v"*/
 
 module decode(
-    input wire          clk, rst, wb_reg_write,
+    input wire          clk, rst, wb_reg_write, enable,
     input wire [4:0]    wb_write_reg_location,
     input wire  [31:0]  mem_wb_write_data, if_id_instr, if_id_npc,
     output wire [1:0]    id_ex_wb,
     output wire [2:0]    id_ex_mem,
     output wire [3:0]    id_ex_execute,
     output wire [31:0]   id_ex_npc, id_ex_readdat1, id_ex_readdat2, id_ex_sign_ext,
-    output wire [4:0]    id_ex_instr_bits_20_16, id_ex_instr_bits_15_11
+    output wire [4:0]    id_ex_instr_bits_25_21, id_ex_instr_bits_20_16, id_ex_instr_bits_15_11
 );
 
     //internal
@@ -72,13 +72,15 @@ module decode(
          //COMPLETE PARAMETERS
         .clk(clk),                                  
         //inputs
-        .rst(rst), .ctl_wb(wb_internal), .ctl_mem(mem_internal), .ctl_ex(ex_internal), .npc(if_id_npc),
+        .rst(rst), .enable(enable), .ctl_wb(wb_internal), .ctl_mem(mem_internal), .ctl_ex(ex_internal), .npc(if_id_npc),
         .readdat1(readdat1_internal), .readdat2(readdat2_internal), .sign_ext(sign_ext_internal),
         .instr_bits_20_16(if_id_instr[20:16]), .instr_bits_15_11(if_id_instr[15:11]),
+        .instr_bits_25_21(if_id_instr[25:21]),
         //outputs
         .wb_out(id_ex_wb), .mem_out(id_ex_mem), .ctl_out(id_ex_execute), .npc_out(id_ex_npc),
         .readdat1_out(id_ex_readdat1), .readdat2_out(id_ex_readdat2), .sign_ext_out(id_ex_sign_ext), 
-        .instr_bits_20_16_out(id_ex_instr_bits_20_16), .instr_bits_15_11_out(id_ex_instr_bits_15_11)
+        .instr_bits_20_16_out(id_ex_instr_bits_20_16), .instr_bits_15_11_out(id_ex_instr_bits_15_11),
+        .instr_bits_25_21_out(id_ex_instr_bits_25_21)
     );
 
 endmodule

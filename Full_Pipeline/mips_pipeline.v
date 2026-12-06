@@ -41,6 +41,7 @@ wire [31:0] id_ex_readdat1;
 wire [31:0] id_ex_readdat2;
 wire [31:0] id_ex_sign_ext;
 
+wire [4:0] id_ex_instr_bits_25_21;
 wire [4:0] id_ex_instr_bits_20_16;
 wire [4:0] id_ex_instr_bits_15_11;
 
@@ -58,6 +59,11 @@ wire [31:0] alu_result;
 wire [31:0] rdata2out;
 
 wire [4:0] five_bit_muxout;
+
+//EXECUTE -> SHIFT latch
+wire enable_trigger;
+wire [1:0] latch
+
 
 // MEMORY - WRITE BACK
 
@@ -78,16 +84,17 @@ wire [31:0] writeback_data;
 fetch fetch0(
     .clk(clk),
     .rst(rst),
+    .enable(~latch[0]),
     .ex_mem_pc_src(MEM_PCSrc),
     .ex_mem_npc(ex_mem_npc),
     .if_id_instr(if_id_instr),
     .if_id_npc(if_id_npc)
 );
 
-
 decode decode0(
     .clk(clk),
     .rst(rst),
+    .enable(~latch[0]),
 
     .wb_reg_write(MEM_WB_regwrite),
     .wb_write_reg_location(mem_write_reg),
@@ -105,12 +112,13 @@ decode decode0(
     .id_ex_readdat2(id_ex_readdat2),
     .id_ex_sign_ext(id_ex_sign_ext),
 
+    .id_ex_instr_bits_25_21(id_ex_instr_bits_25_21),
     .id_ex_instr_bits_20_16(id_ex_instr_bits_20_16),
     .id_ex_instr_bits_15_11(id_ex_instr_bits_15_11)
 );
 
 execute execute0(
-    .clk(clk),
+    .clk(clk), .enable(~latch[0]),
 
     .wb_ctl(id_ex_wb),
     .m_ctl(id_ex_mem),
@@ -123,7 +131,9 @@ execute execute0(
     .rdata1(id_ex_readdat1),
     .rdata2(id_ex_readdat2),
     .s_extendout(id_ex_sign_ext),
+    .mem_wb_write_data(MEM_WB_regwrite),
 
+    .instrout_2521(id_ex_instr_bits_25_21),
     .instrout_2016(id_ex_instr_bits_20_16),
     .instrout_1511(id_ex_instr_bits_15_11),
 
@@ -132,6 +142,7 @@ execute execute0(
     .memread(memread),
     .memwrite(memwrite),
 
+    .enable_trigger(enable_trigger),
     .EX_MEM_NPC(ex_mem_npc),
     .zero(zero),
 
@@ -140,8 +151,11 @@ execute execute0(
     .five_bit_muxout(five_bit_muxout)
 );
 
+enable_shift_reg shltch(.clk(clk), .enable_trigger(enable_trigger, .latch_val(latch)));
+
 memory memory0(
     .clk(clk),
+    .enable(~latch[1]),
 
     .wb_ctlout(ex_mem_wb),
     .branch(branch),
