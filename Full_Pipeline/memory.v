@@ -22,11 +22,16 @@
 
 /* Memory Stage: This uses the outputs of Execute Stage as well as combining the modules: and, data_memory, and mem_wb.
 */
+
+`include "AND.v"
+`include "data_memory.v"
+`include "mem_wb.v"
+
 module memory(
 input wire clk, enable,
 input wire [1:0] wb_ctlout,
  input wire branch, memread, memwrite,
- input wire zero, enable,
+ input wire zero,
  input wire [31:0] alu_result, rdata2out,
  input wire [4:0] five_bit_muxout,
  output wire MEM_PCSrc, //from AND gate

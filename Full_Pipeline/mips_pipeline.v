@@ -1,4 +1,10 @@
 `timescale 1ns / 1ps
+`include "fetch.v"
+`include "decode.v"
+`include "execute.v"
+`include "enable_shift_reg.v"
+`include "memory.v"
+
 //////////////////////////////////////////////////////////////////////////////////
 // Company: 
 // Engineer: 
@@ -62,7 +68,7 @@ wire [4:0] five_bit_muxout;
 
 //EXECUTE -> SHIFT latch
 wire enable_trigger;
-wire [1:0] latch
+wire [1:0] latch;
 
 
 // MEMORY - WRITE BACK
@@ -131,7 +137,7 @@ execute execute0(
     .rdata1(id_ex_readdat1),
     .rdata2(id_ex_readdat2),
     .s_extendout(id_ex_sign_ext),
-    .mem_wb_write_data(MEM_WB_regwrite),
+    .mem_wb_write_data(writeback_data),
 
     .instrout_2521(id_ex_instr_bits_25_21),
     .instrout_2016(id_ex_instr_bits_20_16),
@@ -151,7 +157,7 @@ execute execute0(
     .five_bit_muxout(five_bit_muxout)
 );
 
-enable_shift_reg shltch(.clk(clk), .enable_trigger(enable_trigger, .latch_val(latch)));
+enable_shift_reg shltch(.clk(clk), .trigger(enable_trigger), .latch_val(latch));
 
 memory memory0(
     .clk(clk),

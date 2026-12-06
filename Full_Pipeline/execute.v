@@ -33,6 +33,18 @@ and ex_mem.
 `include "ECE_4300_execute/top_mux.v"
 `include "ECE_4300_execute/ex_mem.v"*/
 
+`include "adder.v"
+`include "alu.v"
+`include "alu_control.v"
+`include "top_mux.v"
+`include "bottom_mux.v"
+`include "ex_mem.v"
+`include "subtractor.v"
+`include "check_zero.v"
+`include "alu_opperand_mux.v"
+`include "rs_enable_gate.v"
+`include "rt_enable_gate.v"
+
 module execute(
 input wire clk, enable,
 input wire [1:0] wb_ctl,  //11 inputs, based off of outputs of ID/EX latch (Lab 2-2)
@@ -42,7 +54,7 @@ input wire [1:0] aluop,
 input wire [31:0] npcout, rdata1, rdata2, s_extendout, mem_wb_write_data,
 input wire [4:0] instrout_2521, instrout_2016, instrout_1511, 
 output wire [1:0] wb_ctlout, //9 total outputs from EX/MEM latch
-output wire branch, memread, memwrite, enable_trigger,
+output wire branch, memread, memwrite,
 output wire [31:0] EX_MEM_NPC,
 output wire zero, enable_trigger,
 output wire [31:0] alu_result, rdata2out,
@@ -73,10 +85,10 @@ alu_opperand_mux rt_mux(.opperand_src_reg(rdata2), .opperand_src_alu(alu_result)
 .opperand_src_mem(mem_wb_write_data), .result_opperand(alusrc_two),
 .check_zero(zero_check_two), .mem_read(m_ctl[1]));
 
-rs_enable_gate(.check_zero(zero_check_one), .mem_read(m_ctl[1]), 
+rs_enable_gate rs_gate(.check_zero(zero_check_one), .mem_read(m_ctl[1]), 
 .enable_trigger(rs_enable_trigger));
 
-rt_enable_gate(.check_zero(zero_check_two), .mem_read(m_ctl[1]),
+rt_enable_gate rt_gate(.check_zero(zero_check_two), .mem_read(m_ctl[1]),
 .alu_src(alusrc), .enable_trigger(rt_enable_trigger));
 
 assign enable_trigger = rs_enable_trigger | rt_enable_trigger;
@@ -93,7 +105,7 @@ top_mux top_mux3( .y(b), // output of mux is 32 bit "b" wire
 .a(s_extendout), .b(alusrc_two), // input a = 1'b1, b = 1'b0
 .alusrc(alusrc));
 
-ex_mem ex_mem3( .clk(clk), .enable(enable)
+ex_mem ex_mem3( .clk(clk), .enable(enable),
 .ctlwb_out(wb_ctl), // inputs, which should stem from intermediate modules 
 .ctlm_out(m_ctl), .adder_out(adder_out), .aluzero(aluzero), .aluout(aluout), 
 .readdat2(rdata2), .muxout(muxout),  .wb_ctlout(wb_ctlout), // outputs going to FETCH or MEM/WB

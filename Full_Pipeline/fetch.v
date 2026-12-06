@@ -25,11 +25,11 @@
 `include "ECE_4300_fetch/mux.v"
 `include "ECE_4300_fetch/instrMem.v" */
 
-/*`include "pc.v"
+`include "pc.v"
 `include "ifIdLatch.v"
 `include "incrementer.v"
 `include "mux.v"
-`include "instrMem.v" */
+`include "instrMem.v" 
 
 module fetch(
     input wire clk, rst, ex_mem_pc_src, enable,
@@ -44,7 +44,7 @@ wire [31:0] pc_out, pc_mux, next_pc, instr_data, mem_addr;
 mux m0 (.y(pc_mux), .a_true(ex_mem_npc), .b_false(next_pc), .sel(ex_mem_pc_src));
 
 pc pc0(
-    .enable(enable)
+    .enable(enable),
     .pc_in(pc_mux),
     .pc_out(pc_out),
     .clk(clk),

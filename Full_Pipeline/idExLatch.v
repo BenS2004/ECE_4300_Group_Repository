@@ -74,7 +74,7 @@ module idExLatch (
             readdat1_out           <= readdat1;
             readdat2_out           <= readdat2;
             sign_ext_out           <= sign_ext;
-            instr_bits_25_21_out   <= instr_bits_25_21
+            instr_bits_25_21_out   <= instr_bits_25_21;
             instr_bits_20_16_out   <= instr_bits_20_16;
             instr_bits_15_11_out   <= instr_bits_15_11;
         end

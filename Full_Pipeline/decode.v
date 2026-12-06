@@ -27,10 +27,10 @@
 `include "ECE_4300_decode/regfile.v"
 `include "ECE_4300_decode/signExtend.v"*/
 
-/*`include "control.v"
+`include "control.v"
 `include "idExLatch.v"
 `include "regfile.v"
-`include "signExtend.v"*/
+`include "signExtend.v"
 
 module decode(
     input wire          clk, rst, wb_reg_write, enable,
