@@ -3,6 +3,6 @@ module check_zero #(parameter WIDTH = 6)(
     output wire zero_result
 );
 
-    assign zero_result = |in_val;
+    assign zero_result = ~(|in_val);
 
 endmodule

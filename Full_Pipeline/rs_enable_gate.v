@@ -1,9 +1,9 @@
 
-module enable_gate(
+module rs_enable_gate(
     input wire check_zero, mem_read;
     output wire enable;
 );
 
-    assign enable = check_zero & (~mem_read);
+    assign enable = check_zero & mem_read;
 
 endmodule

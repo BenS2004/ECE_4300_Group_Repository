@@ -1,0 +1,8 @@
+module rs_enable_gate(
+    input wire check_zero, mem_read, alu_src;
+    output wire enable;
+);
+
+    assign enable = check_zero & mem_read & (~alu_src); // must use second register data 
+
+endmodule

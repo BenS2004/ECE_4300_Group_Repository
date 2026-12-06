@@ -7,66 +7,74 @@
 :vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_textio.vpi";
 :vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/v2005_math.vpi";
 :vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/va_math.vpi";
-S_0x155608380 .scope module, "check_zero_tb" "check_zero_tb" 2 3;
+S_0x144f0b460 .scope module, "check_zero_tb" "check_zero_tb" 2 3;
  .timescale -9 -12;
-v0x15561e190_0 .var/i "failed_tests", 31 0;
-v0x15561e220_0 .var/i "i", 31 0;
-v0x15561e2b0_0 .var "in_val", 5 0;
-v0x15561e380_0 .net "out_val", 0 0, L_0x15561e430;  1 drivers
-S_0x1556084f0 .scope module, "chck" "check_zero" 2 8, 3 1 0, S_0x155608380;
- .timescale 0 0;
+L_0x144f1dee0 .functor NOT 1, L_0x144f1de40, C4<0>, C4<0>, C4<0>;
+v0x144f1d830_0 .net *"_ivl_1", 0 0, L_0x144f1de40;  1 drivers
+v0x144f1d8c0_0 .net "check_val", 0 0, L_0x144f1dee0;  1 drivers
+v0x144f1d950_0 .var/i "failed_tests", 31 0;
+v0x144f1da10_0 .var/i "i", 31 0;
+v0x144f1dac0_0 .var "in_val", 5 0;
+v0x144f1dba0_0 .net "out_val", 0 0, L_0x144f1dd50;  1 drivers
+L_0x144f1de40 .reduce/or v0x144f1dac0_0;
+S_0x144f09090 .scope module, "chck" "check_zero" 2 8, 3 1 0, S_0x144f0b460;
+ .timescale -9 -12;
     .port_info 0 /INPUT 6 "in_val";
     .port_info 1 /OUTPUT 1 "zero_result";
-P_0x155608660 .param/l "WIDTH" 0 3 1, +C4<00000000000000000000000000000110>;
-v0x155607630_0 .net "in_val", 5 0, v0x15561e2b0_0;  1 drivers
-v0x15561e0f0_0 .net "zero_result", 0 0, L_0x15561e430;  alias, 1 drivers
-L_0x15561e430 .reduce/or v0x15561e2b0_0;
-    .scope S_0x155608380;
+P_0x144f0dbe0 .param/l "WIDTH" 0 3 1, +C4<00000000000000000000000000000110>;
+L_0x144f1dd50 .functor NOT 1, L_0x144f1dc50, C4<0>, C4<0>, C4<0>;
+v0x144f09200_0 .net *"_ivl_1", 0 0, L_0x144f1dc50;  1 drivers
+v0x144f1d700_0 .net "in_val", 5 0, v0x144f1dac0_0;  1 drivers
+v0x144f1d7a0_0 .net "zero_result", 0 0, L_0x144f1dd50;  alias, 1 drivers
+L_0x144f1dc50 .reduce/or v0x144f1dac0_0;
+    .scope S_0x144f0b460;
 T_0 ;
-    %vpi_call 2 13 "$dumpfile", "CheckZeroTestBenchWaveForm" {0 0 0};
-    %vpi_call 2 14 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x155608380 {0 0 0};
+    %vpi_call 2 14 "$dumpfile", "CheckZeroTestBenchWaveForm" {0 0 0};
+    %vpi_call 2 15 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x144f0b460 {0 0 0};
     %pushi/vec4 0, 0, 6;
-    %store/vec4 v0x15561e2b0_0, 0, 6;
+    %store/vec4 v0x144f1dac0_0, 0, 6;
     %pushi/vec4 0, 0, 32;
-    %store/vec4 v0x15561e220_0, 0, 32;
+    %store/vec4 v0x144f1da10_0, 0, 32;
     %pushi/vec4 0, 0, 32;
-    %store/vec4 v0x15561e190_0, 0, 32;
-    %load/vec4 v0x15561e380_0;
+    %store/vec4 v0x144f1d950_0, 0, 32;
+    %delay 1000, 0;
+    %load/vec4 v0x144f1dba0_0;
     %pad/u 32;
-    %cmpi/ne 0, 0, 32;
+    %cmpi/ne 1, 0, 32;
     %jmp/0xz  T_0.0, 6;
-    %load/vec4 v0x15561e190_0;
+    %load/vec4 v0x144f1d950_0;
     %addi 1, 0, 32;
-    %store/vec4 v0x15561e190_0, 0, 32;
-    %vpi_call 2 20 "$display", "input value: %b, zero result: %b", v0x15561e2b0_0, v0x15561e380_0 {0 0 0};
+    %store/vec4 v0x144f1d950_0, 0, 32;
 T_0.0 ;
-    %delay 10000, 0;
+    %vpi_call 2 23 "$display", "input value: %b, zero result: %b, check value: %b", v0x144f1dac0_0, v0x144f1dba0_0, v0x144f1d8c0_0 {0 0 0};
+    %delay 9000, 0;
     %pushi/vec4 1, 0, 32;
-    %store/vec4 v0x15561e220_0, 0, 32;
+    %store/vec4 v0x144f1da10_0, 0, 32;
 T_0.2 ; Top of for-loop
-    %load/vec4 v0x15561e220_0;
+    %load/vec4 v0x144f1da10_0;
     %cmpi/s 64, 0, 32;
 	  %jmp/0xz T_0.3, 5;
-    %load/vec4 v0x15561e220_0;
+    %load/vec4 v0x144f1da10_0;
     %pad/s 6;
-    %store/vec4 v0x15561e2b0_0, 0, 6;
-    %load/vec4 v0x15561e380_0;
+    %store/vec4 v0x144f1dac0_0, 0, 6;
+    %delay 1000, 0;
+    %load/vec4 v0x144f1dba0_0;
     %pad/u 32;
-    %cmpi/e 0, 0, 32;
+    %cmpi/e 1, 0, 32;
     %jmp/0xz  T_0.5, 6;
-    %load/vec4 v0x15561e190_0;
+    %load/vec4 v0x144f1d950_0;
     %addi 1, 0, 32;
-    %store/vec4 v0x15561e190_0, 0, 32;
-    %vpi_call 2 27 "$display", "input value: %b, zero result: %b", v0x15561e2b0_0, v0x15561e380_0 {0 0 0};
+    %store/vec4 v0x144f1d950_0, 0, 32;
 T_0.5 ;
-    %delay 10000, 0;
+    %vpi_call 2 31 "$display", "input value: %b, zero result: %b, check value: %b", v0x144f1dac0_0, v0x144f1dba0_0, v0x144f1d8c0_0 {0 0 0};
+    %delay 9000, 0;
 T_0.4 ; for-loop step statement
-    %load/vec4 v0x15561e220_0;
+    %load/vec4 v0x144f1da10_0;
     %addi 1, 0, 32;
-    %store/vec4 v0x15561e220_0, 0, 32;
+    %store/vec4 v0x144f1da10_0, 0, 32;
     %jmp T_0.2;
 T_0.3 ; for-loop exit label
-    %vpi_call 2 31 "$display", "Tests Failed: %d", v0x15561e190_0 {0 0 0};
+    %vpi_call 2 34 "$display", "Tests Failed: %d", v0x144f1d950_0 {0 0 0};
     %end;
     .thread T_0;
 # The file index is used to find the file name in the following table.
