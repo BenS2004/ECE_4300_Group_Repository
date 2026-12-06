@@ -28,7 +28,8 @@ module instrMem #(parameter WIDTH = 32, parameter DEPTH = 256)(
     reg [WIDTH-1:0] instructions [0:DEPTH-1];
 
     initial begin
-        $readmemb("instr.mem", instructions);
+        //$readmemb("instr.mem", instructions);
+        $readmemb("optimization_instr.mem", instructions);
     end
 
     always @(*) begin

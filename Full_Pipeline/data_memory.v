@@ -40,8 +40,8 @@ module data_memory (
     integer i;
 
     initial begin
-        $readmemb("data.mem", DMEM);
-
+        //$readmemb("data.mem", DMEM);
+        $readmemb("optimization_data.mem", DMEM);
         for (i = 0; i < 6; i = i + 1)
             $display("DMEM[%0d] = %0b", i, DMEM[i]);
     end
