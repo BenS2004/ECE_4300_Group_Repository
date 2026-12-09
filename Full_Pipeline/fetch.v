@@ -51,7 +51,7 @@ pc pc0(
     .rst(rst)
 );
 
-incrementer in0(.rst(rst), .pc_in(pc_out), .pc_out(next_pc));
+incrementer in0(.pc_in(pc_out), .pc_out(next_pc));
 
 instrMem inMem0(.rst(rst), .addr(pc_out), .data(instr_data));
 
