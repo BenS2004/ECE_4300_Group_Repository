@@ -26,6 +26,11 @@ module ifIdLatch #(parameter WIDTH = 32)(
     output reg [WIDTH-1:0] pc_out, instr_out
 );
 
+    initial begin
+        pc_out <= 32'b0;
+        instr_out <= 32'b00000000000000000000000000100000; //NOP instruction
+    end
+
     always @(posedge clk or posedge rst) begin
         if (rst) begin
             pc_out <= 32'b0;

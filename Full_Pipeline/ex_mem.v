@@ -38,15 +38,15 @@ output reg [4:0] five_bit_muxout
     );
 
 initial begin
-wb_ctlout <= 0; 
-branch <= 0; memread <= 0; memwrite <= 0;
-add_result <= 0;
-zero <= 0;
-alu_result <= 0; rdata2out <= 0;
-five_bit_muxout <= 0;
+wb_ctlout <= 2'b10; 
+branch <= 1'b0; memread <= 1'b0; memwrite <= 1'b0;
+add_result <= 32'b0;
+zero <= 1'b1;
+alu_result <= 32'h0; rdata2out <= 32'h0;
+five_bit_muxout <= 5'b0;
 end
 
-//always@* begin
+
 always @(posedge clk) begin
 //#1 //Update Delay
     if(enable != 0)begin

@@ -4,6 +4,6 @@ module rs_enable_gate(
     output wire enable_trigger
 );
 
-    assign enable = check_zero & mem_read;
+    assign enable_trigger = check_zero & mem_read;
 
 endmodule

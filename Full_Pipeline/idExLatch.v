@@ -51,6 +51,20 @@ module idExLatch (
     output reg [4:0] instr_bits_25_21_out
 );
 
+    initial begin
+        wb_out <= 2'b10;
+        mem_out <= 3'b000;
+        ctl_out <= 4'b1100;
+        
+        npc_out <= 32'h0;
+        readdat1_out <= 32'h0;
+        readdat2_out <= 32'h0;
+        sign_ext_out <= 32'h0;
+        instr_bits_25_21_out <= 5'b0;
+        instr_bits_20_16_out <= 5'b0;
+        instr_bits_15_11_out <= 5'b0;
+    end
+
     always @(posedge clk or posedge rst) begin
         if (rst) begin
             wb_out                 <= 2'b00;

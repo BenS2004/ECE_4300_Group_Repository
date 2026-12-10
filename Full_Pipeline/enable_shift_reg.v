@@ -1,16 +1,16 @@
 
 module enable_shift_reg(
     input wire trigger, clk,
-    output reg [1:0] latch_val
+    output reg [2:0] latch_val
 );
 
     initial begin
-        latch_val = 2'b00;
+        latch_val = 3'b000;
     end
     
     always @(*) begin
-        if(trigger == 1'b1 && latch_val == 2'b00)begin
-            latch_val = 2'b01;
+        if(trigger == 1'b1 && latch_val == 3'b000)begin
+            latch_val = 3'b001;
         end
     end
 

@@ -7,6 +7,6 @@ module alu_opperand_mux #(parameter WIDTH = 32)(
     wire [WIDTH - 1:0] result_intermediate;
     assign result_intermediate = mem_read ? opperand_src_mem : opperand_src_alu;
 
-    assign result_opperand = check_zero ? opperand_src_reg : result_intermediate;
+    assign result_opperand = check_zero ?  result_intermediate : opperand_src_reg;
 
 endmodule

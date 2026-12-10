@@ -3,6 +3,6 @@ module rt_enable_gate(
     output wire enable_trigger
 );
 
-    assign enable = check_zero & mem_read & (~alu_src); // must use second register data 
+    assign enable_trigger = check_zero & mem_read & (~alu_src); // must use second register data 
 
 endmodule

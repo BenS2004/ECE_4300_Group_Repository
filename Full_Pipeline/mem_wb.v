@@ -32,11 +32,11 @@ output reg [31:0] read_data, mem_alu_result,
 output reg [4:0] mem_write_reg
     );
 initial begin
-regwrite <= 0;
-memtoreg <= 0;
-read_data <= 0;
-mem_alu_result <= 0;
-mem_write_reg <= 0;
+    regwrite <= 1'b1;
+    memtoreg <= 1'b0;
+    read_data <= 32'h0;
+    mem_alu_result <= 32'h0;
+    mem_write_reg <= 5'b0;
 //finish this thread
 end
 
