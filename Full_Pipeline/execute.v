@@ -71,12 +71,19 @@ adder adder3(.add_in1(npcout), .add_in2(s_extendout), .add_out(adder_out));
 
 subtractor sub1(.src(instrout_2521), .prev_dst(five_bit_muxout), .sub_result(sub_out_one));
 
-subtractor sub2(.src(instrout_2016), .prev_dst(five_bit_muxout), .sub_result(sub_out_one));
+subtractor sub2(.src(instrout_2016), .prev_dst(five_bit_muxout), .sub_result(sub_out_two));
 
-check_zero zero1(.in_val(sub_out_one), .zero_result(zero_check_one));
+check_zero #(6) zero1(
+    .prev_dst(sub_out_one),
+    .src(6'b0),
+    .zero_result(zero_check_one)
+);
 
-check_zero zero2(.in_val(sub_out_two), .zero_result(zero_check_two));
-
+check_zero #(6) zero2(
+    .prev_dst(sub_out_two),
+    .src(6'b0),
+    .zero_result(zero_check_two)
+);
 alu_opperand_mux rs_mux(.opperand_src_reg(rdata1), .opperand_src_alu(alu_result),
 .opperand_src_mem(mem_wb_write_data), .result_opperand(alusrc_one),
 .check_zero(zero_check_one), .mem_read(m_ctl[1]));
