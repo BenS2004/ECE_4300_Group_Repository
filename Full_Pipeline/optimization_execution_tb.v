@@ -111,7 +111,7 @@ top_mux top_mux3( .y(b), // output of mux is 32 bit "b" wire
 ex_mem ex_mem3( .clk(clk), .enable(~(|latch[1:0])),
 .ctlwb_out(id_ex_wb), // inputs, which should stem from intermediate modules 
 .ctlm_out(id_ex_mem), .adder_out(adder_out), .aluzero(aluzero), .aluout(aluout), 
-.readdat2(id_ex_readdat2), .muxout(muxout),  .wb_ctlout(ex_mem_wb), // outputs going to FETCH or MEM/WB
+.readdat2(alusrc_two), .muxout(muxout),  .wb_ctlout(ex_mem_wb), // outputs going to FETCH or MEM/WB
 .branch(branch),  .memread(memread), .memwrite(memwrite), .add_result(ex_mem_npc),
 .zero(zero), .alu_result(ex_mem_alu_result), .rdata2out(ex_mem_rdata2out), .five_bit_muxout(ex_mem_five_bit_muxout));
     
@@ -189,7 +189,7 @@ initial begin
         $display("ex_mem_wb: %b, branch: %b, memread: %b, memwrite: %b, zero: %b",
             ex_mem_wb, branch, memread, memwrite, zero);
         $display("ex_mem_npc: %h, ex_mem_alu_result: %h", ex_mem_npc, ex_mem_alu_result);
-        $display("ex_mem_rdata2out: %h, ex_mem_five_bit_muxout: %b", ex_mem_rdata2out, ex_mem_five_bit_muxout);
+        $display("ex_mem_rdata2out: %h, ex_mem_five_bit_muxout: %b", alusrc_two, ex_mem_five_bit_muxout);
         $display("Shift Latch");
         $display("enable trigger: %b, latch: %b", enable_trigger, latch);
         $display("Memory Stage");
