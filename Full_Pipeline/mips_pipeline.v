@@ -68,12 +68,12 @@ wire [4:0] five_bit_muxout;
 
 //EXECUTE -> SHIFT latch
 wire enable_trigger;
-wire [1:0] latch;
+wire [2:0] latch;
 
+//MEMORY -> FETCH
+wire MEM_PCSrc;
 
 // MEMORY - WRITE BACK
-
-wire MEM_PCSrc;
 wire MEM_WB_regwrite;
 wire MEM_WB_memtoreg;
 
@@ -87,20 +87,22 @@ wire [31:0] writeback_data;
 
 //------------------------------------------------------------------
 
+
 fetch fetch0(
     .clk(clk),
     .rst(rst),
-    .enable(~latch[0]),
+    .enable(~(|latch[1:0])),
     .ex_mem_pc_src(MEM_PCSrc),
     .ex_mem_npc(ex_mem_npc),
     .if_id_instr(if_id_instr),
     .if_id_npc(if_id_npc)
 );
 
+
 decode decode0(
     .clk(clk),
     .rst(rst),
-    .enable(~latch[0]),
+    .enable(~(|latch[1:0])),
 
     .wb_reg_write(MEM_WB_regwrite),
     .wb_write_reg_location(mem_write_reg),
@@ -124,7 +126,7 @@ decode decode0(
 );
 
 execute execute0(
-    .clk(clk), .enable(~latch[0]),
+    .clk(clk), .enable(~(|latch[1:0])),
 
     .wb_ctl(id_ex_wb),
     .m_ctl(id_ex_mem),
@@ -159,9 +161,10 @@ execute execute0(
 
 enable_shift_reg shltch(.clk(clk), .trigger(enable_trigger), .latch_val(latch));
 
+
 memory memory0(
     .clk(clk),
-    .enable(~latch[1]),
+    .enable(1'b1),
 
     .wb_ctlout(ex_mem_wb),
     .branch(branch),
@@ -189,5 +192,7 @@ mux writeback_mux(
     .sel(MEM_WB_memtoreg),
     .y(writeback_data)
 );
+
+
 
 endmodule
