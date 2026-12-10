@@ -52,14 +52,13 @@ input wire [1:0] wb_ctlout,
  .PCSrc(MEM_PCSrc)
  );
  
- data_memory data_memory4(
- .clk(clk), .enable(enable),
- .addr(alu_result),
- .write_data(rdata2out),
- .memwrite(memwrite),
- .memread(memread),
- .read_data(read_data_in)
- );
+data_memory data_memory4(
+    .addr(alu_result),
+    .write_data(rdata2out),
+    .memwrite(memwrite),
+    .memread(memread),
+    .read_data(read_data_in)
+);
  
  mem_wb mem_wb4(
  .clk(clk),
